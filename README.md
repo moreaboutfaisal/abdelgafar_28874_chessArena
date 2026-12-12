@@ -114,6 +114,33 @@ The database schema is normalized to **Boyce-Codd Normal Form (BCNF)** to elimin
 ### Task 6: Final Database, Tablespace & ARCHIVELOG Verification
 <img width="1562" height="842" alt="task6_verification" src="https://github.com/user-attachments/assets/b7e2191e-6ef3-44bd-a2a0-ebe0eb4b7a29" />
 
+---
+## Phase IV: Database Implementation, Data Loading & Verification
+
+### 1. Schema, Constraints, Indexes & Views (`database/ddl/`)
+- [`01_create_tables.sql`](database/ddl/01_create_tables.sql) — Creates the 7 BCNF-normalized tables (`PLAYERS`, `TOURNAMENTS`, `REGISTRATIONS`, `ROUNDS`, `MATCHES`, `RATING_HISTORY`, `FAIR_PLAY_ALERTS`) in `CHESS_DATA`.
+- [`02_constraints.sql`](database/ddl/02_constraints.sql) — Enforces `PRIMARY KEY`, `FOREIGN KEY` (`ON DELETE CASCADE`, `ON DELETE SET NULL`, `NO ACTION`), `UNIQUE`, `CHECK`, and `NOT NULL` constraints (81 active constraints).
+- [`03_indexes.sql`](database/ddl/03_indexes.sql) — Creates standard, composite, and function-based indexes in `CHESS_IDX` and compares `EXPLAIN PLAN` execution paths.
+- [`04_views.sql`](database/ddl/04_views.sql) — Creates reporting views (`VW_MATCH_DETAILS_REPORT`, `VW_TOURNAMENT_STANDINGS_SUMMARY`, `VW_OPEN_FAIR_PLAY_ALERTS`).
+
+### 2. Staging, Data Cleaning & Table Population (`database/dml/`)
+- [`05_staging_load.sql`](database/dml/05_staging_load.sql) — Loads 160 raw rows into `STG_CHESS_RAW` with intentional whitespace, casing variants, and duplicates.
+- [`06_clean.sql`](database/dml/06_clean.sql) — Cleans staging records into `STG_CHESS_CLEAN` (143 whitespace/case rows trimmed, 48 casing variants normalized, 40 duplicate records removed -> 120 unique clean records).
+- [`07_load_tables.sql`](database/dml/07_load_tables.sql) — Populates parent tables before child tables (`PLAYERS`: 120, `TOURNAMENTS`: 4, `REGISTRATIONS`: 120, `ROUNDS`: 16, `MATCHES`: 120, `RATING_HISTORY`: 120, `FAIR_PLAY_ALERTS`: 120).
+
+### 3. Integrity Testing, Queries & Design Documentation
+- **Constraint & Cascade Tests (`database/tests/`):**
+  - [`08_constraint_tests.sql`](database/tests/08_constraint_tests.sql) — Verifies rejection of invalid inserts (`ORA-00001`, `ORA-02290`, `ORA-02291`).
+  - [`09_cascade_tests.sql`](database/tests/09_cascade_tests.sql) — Validates `NO ACTION` (`ORA-02292`), `ON DELETE SET NULL`, and `ON DELETE CASCADE` behaviors.
+  - [`10_validation.sql`](database/tests/10_validation.sql) — Confirms row counts, zero orphan records, `ENABLED`/`VALIDATED` constraint status, and analytical queries (`JOIN`, `GROUP BY`, `Subquery`, and Views).
+- **Design Documentation (`docs/design/`):**
+  - [`data_dictionary.md`](docs/design/data_dictionary.md) — Complete column specifications, constraints, and referential integrity rules.
+  - [`erd.png`](docs/design/erd.png) — Final Crow's-foot Entity-Relationship Diagram.
+
+### 4. Phase IV Evidence Screenshots (`screenshots/`)
+- `08_constraint_tests.png` — Constraint violation test outputs on `D_28874_ABDELGAFAR_CHESS_DB`
+- `09_cascade_tests.png` — Referential delete rule (`NO ACTION`, `SET NULL`, `CASCADE`) verification
+- `10_validation.png` — Final row counts, zero orphan checks, and enabled constraints verification
 
 ---
 
