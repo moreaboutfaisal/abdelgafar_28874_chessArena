@@ -150,6 +150,46 @@ The database schema is normalized to **Boyce-Codd Normal Form (BCNF)** to elimin
 
 ---
 
+## Phase V: PL/SQL Development & Analytics
+
+### 1. PL/SQL Objects, Functions, Package & Procedures
+- **Functions (`plsql/functions/`):** `01_fn_calc_elo_delta.sql`, `02_fn_is_player_eligible.sql`, `03_fn_get_player_win_rate.sql`, `04_fn_get_tournament_leader.sql`
+- **Package (`plsql/packages/`):** `01_pkg_chess_arena.sql` (Spec, Body, and private helper subprogram)
+- **Procedures (`plsql/procedures/`):** `01_prc_register_player_tourney.sql`, `02_prc_record_match_result.sql`, `03_prc_batch_recalculate_elo.sql` (Explicit Cursor + `BULK COLLECT` + `FORALL`), `04_prc_close_fair_play_alert.sql`
+- **Design & Test Scripts:** [`plsql/README.md`](plsql/README.md), [`tests/01_compile_and_test_plsql.sql`](tests/01_compile_and_test_plsql.sql)
+
+### 2. Window Functions (`plsql/analytics/`)
+- [`01_rank_players_by_country.sql`](plsql/analytics/01_rank_players_by_country.sql) (`RANK` & `DENSE_RANK`)
+- [`02_lag_lead_rating_comparison.sql`](plsql/analytics/02_lag_lead_rating_comparison.sql) (`LAG` & `LEAD`)
+- [`03_running_total_elo_delta.sql`](plsql/analytics/03_running_total_elo_delta.sql) (`SUM() OVER` running total)
+- [`04_round_match_ranking.sql`](plsql/analytics/04_round_match_ranking.sql) (`ROW_NUMBER` & `RANK`)
+
+### 3. Phase V Evidence Screenshots (`screenshots/`)
+
+#### 3.1 PL/SQL Compilation, Exception Handling & Rollback Verification
+<img width="1610" height="840" alt="01_compile_and_test_plsql sql" src="https://github.com/user-attachments/assets/515e8101-2963-44ff-aac9-32caf5096ac5" />
+
+
+#### 3.2 Window Function 1 — Player Ranking by Country (`RANK` & `DENSE_RANK`)
+<img width="1615" height="847" alt="01_rank_players_by_country  sql" src="https://github.com/user-attachments/assets/51f66223-f518-41ce-b451-5497d1bb1555" />
+
+
+#### 3.3 Window Function 2 — Rating Comparison Across Matches (`LAG` & `LEAD`)
+<img width="1617" height="850" alt="02_lag_lead_rating_comparison sql" src="https://github.com/user-attachments/assets/c69b858c-2d57-4f14-ac2e-fc87b710ef92" />
+
+
+#### 3.4 Window Function 3 — Cumulative Elo Delta (`SUM() OVER`)
+<img width="1617" height="842" alt="03_running_total_elo_delta sql" src="https://github.com/user-attachments/assets/a0d668aa-4fb1-4658-b06a-a0bfcd91195f" />
+
+
+#### 3.5 Window Function 4 — Match Ranking per Round (`ROW_NUMBER` & `RANK`)
+<img width="1616" height="840" alt="04_round_match_ranking sql" src="https://github.com/user-attachments/assets/6e8283f3-5ef0-4f95-b9a0-995200b3b337" />
+
+
+---
+
+
+
 ## Repository Structure
 
 ```text
