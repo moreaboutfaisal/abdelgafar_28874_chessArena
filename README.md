@@ -1,5 +1,3 @@
-<img width="1571" height="852" alt="09_cascade_tests sql" src="https://github.com/user-attachments/assets/8aba492b-3b8c-41da-bc9d-3e20c54d9398" /><img width="1571" height="852" alt="09_cascade_tests sql" src="https://github.com/user-attachments/assets/550ebe70-123f-49da-a0ef-32d56f08f454" /># ChessArena Rwanda — Tournament Management, Elo Rating & Fair-Play Monitoring System
-
 **Course:** INSY 8311 — Database Development with PL/SQL  
 **Institution:** Adventist University of Central Africa (AUCA)  
 **Student Name:** Abdelgafar Faisal  
