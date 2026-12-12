@@ -147,16 +147,44 @@ The database schema is normalized to **Boyce-Codd Normal Form (BCNF)** to elimin
 ## Repository Structure
 
 ```text
+## Repository Structure
+
+```text
 abdelgafar_28874_chessArena/
+├── docs/
+│   ├── business_process/
+│   │   ├── business_process_diagram.pdf
+│   │   └── business_process_explanation.pdf
+│   └── design/
+│       ├── data_dictionary.md
+│       └── erd.png
 ├── database/
-│   └── setup/
-│       ├── 01_create_pdb.sql
-│       ├── 02_create_user.sql
-│       ├── 03_tablespaces.sql
-│       ├── 04_archive_log.sql
-│       └── 05_verify.sql
+│   ├── setup/
+│   │   ├── 01_create_pdb.sql
+│   │   ├── 02_create_user.sql
+│   │   ├── 03_tablespaces.sql
+│   │   ├── 04_archive_log.sql
+│   │   └── 05_verify.sql
+│   ├── ddl/
+│   │   ├── 01_create_tables.sql
+│   │   ├── 02_constraints.sql
+│   │   ├── 03_indexes.sql
+│   │   └── 04_views.sql
+│   ├── dml/
+│   │   ├── 05_staging_load.sql
+│   │   ├── 06_clean.sql
+│   │   └── 07_load_tables.sql
+│   └── tests/
+│       ├── 08_constraint_tests.sql
+│       ├── 09_cascade_tests.sql
+│       └── 10_validation.sql
+├── queries/
+│   └── analytical_queries.sql
 ├── screenshots/
 │   ├── task2_admin_connection.png
 │   ├── task5_tablespaces.png
-│   └── task6_verification.png
+│   ├── task6_verification.png
+│   ├── 08_constraint_tests.png
+│   ├── 09_cascade_tests.png
+│   └── 10_validation.png
 └── README.md
