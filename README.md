@@ -224,13 +224,39 @@ abdelgafar_28874_chessArena/
 │       ├── 08_constraint_tests.sql
 │       ├── 09_cascade_tests.sql
 │       └── 10_validation.sql
+├── plsql/
+│   ├── README.md
+│   ├── functions/
+│   │   ├── 01_fn_calc_elo_delta.sql
+│   │   ├── 02_fn_is_player_eligible.sql
+│   │   ├── 03_fn_get_player_win_rate.sql
+│   │   └── 04_fn_get_tournament_leader.sql
+│   ├── packages/
+│   │   └── 01_pkg_chess_arena.sql
+│   ├── procedures/
+│   │   ├── 01_prc_register_player_tourney.sql
+│   │   ├── 02_prc_record_match_result.sql
+│   │   ├── 03_prc_batch_recalculate_elo.sql
+│   │   └── 04_prc_close_fair_play_alert.sql
+│   └── analytics/
+│       ├── 01_rank_players_by_country.sql
+│       ├── 02_lag_lead_rating_comparison.sql
+│       ├── 03_running_total_elo_delta.sql
+│       └── 04_round_match_ranking.sql
+├── tests/
+│   └── 01_compile_and_test_plsql.sql
 ├── queries/
 │   └── analytical_queries.sql
 ├── screenshots/
 │   ├── task2_admin_connection.png
 │   ├── task5_tablespaces.png
 │   ├── task6_verification.png
-│   ├── 08_constraint_tests.png
-│   ├── 09_cascade_tests.png
-│   └── 10_validation.png
+│   ├── 08_constraint_tests.sql.png
+│   ├── 09_cascade_tests.sql.png
+│   ├── 10_validation.sql.png
+│   ├── 01_compile_and_test_plsql.sql.png
+│   ├── 01_rank_players_by_country.sql.png
+│   ├── 02_lag_lead_rating_comparison.sql.png
+│   ├── 03_running_total_elo_delta.sql.png
+│   └── 04_round_match_ranking.sql.png
 └── README.md
