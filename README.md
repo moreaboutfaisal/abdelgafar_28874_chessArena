@@ -1,4 +1,4 @@
-# ChessArena Rwanda — Tournament Management, Elo Rating & Fair-Play Monitoring System
+<img width="1571" height="852" alt="09_cascade_tests sql" src="https://github.com/user-attachments/assets/8aba492b-3b8c-41da-bc9d-3e20c54d9398" /><img width="1571" height="852" alt="09_cascade_tests sql" src="https://github.com/user-attachments/assets/550ebe70-123f-49da-a0ef-32d56f08f454" /># ChessArena Rwanda — Tournament Management, Elo Rating & Fair-Play Monitoring System
 
 **Course:** INSY 8311 — Database Development with PL/SQL  
 **Institution:** Adventist University of Central Africa (AUCA)  
@@ -139,8 +139,16 @@ The database schema is normalized to **Boyce-Codd Normal Form (BCNF)** to elimin
 
 ### 4. Phase IV Evidence Screenshots (`screenshots/`)
 - `08_constraint_tests.png` — Constraint violation test outputs on `D_28874_ABDELGAFAR_CHESS_DB`
+
+<img width="1567" height="847" alt="08_constraint_tests sql" src="https://github.com/user-attachments/assets/c63da03f-390c-4240-a393-e4f39bfa071e" />
+
 - `09_cascade_tests.png` — Referential delete rule (`NO ACTION`, `SET NULL`, `CASCADE`) verification
+
+<img width="1571" height="852" alt="09_cascade_tests sql" src="https://github.com/user-attachments/assets/fe776928-cc15-43a7-b2fd-10ab58f3d9c7" />
+
 - `10_validation.png` — Final row counts, zero orphan checks, and enabled constraints verification
+
+<img width="1565" height="842" alt="10_validation sql" src="https://github.com/user-attachments/assets/781931b6-ff6e-4d68-8cbc-d3b7e67e08e5" />
 
 ---
 
