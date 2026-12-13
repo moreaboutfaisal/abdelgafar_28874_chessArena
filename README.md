@@ -185,9 +185,61 @@ The database schema is normalized to **Boyce-Codd Normal Form (BCNF)** to elimin
 #### 3.5 Window Function 4 — Match Ranking per Round (`ROW_NUMBER` & `RANK`)
 <img width="1616" height="840" alt="04_round_match_ranking sql" src="https://github.com/user-attachments/assets/6e8283f3-5ef0-4f95-b9a0-995200b3b337" />
 
+---
 
 ---
 
+---
+
+## Phase VI: Advanced Programming, Performance Tuning, Auditing & Security
+
+### Overview
+Phase VI implements proactive DML restriction enforcement, autonomous audit logging, SQL performance profiling via `SQL_TRACE` and `TKPROF`, and access control testing on the pluggable database `D_28874_ABDELGAFAR_CHESS_DB`.
+
+### Key Components Implemented
+1. **DML Restriction & Holiday Enforcement (`HOLIDAYS`, `fn_is_restricted_day`, `trg_players_rule_cpd`)**:
+   - Protects `PLAYERS` by blocking unauthorized DML operations (`INSERT`, `UPDATE`, `DELETE`) during restricted days/holidays (`DENIED` in `AUDIT_LOG`), while permitting authorized administrative updates (`ALLOWED`).
+2. **Autonomous Audit Logging (`AUDIT_LOG`)**:
+   - Records DML execution attempts (`AUDIT_ID`, `DB_USER`, `EVENT_TIME`, `TABLE_NAME`, `OPERATION`, `STATUS`, `DETAILS`) independently so both allowed and denied actions remain visible for auditing.
+3. **Security & Access Control Testing**:
+   - Tests restricted/unauthorized DML attempts on `PLAYERS` and verifies table constraint and privilege enforcement (`ORA-01400` / access control checks).
+4. **Performance Analysis (`SQL_TRACE` & `TKPROF`)**:
+   - Compares two analytical transactions (`TX1` and `TX2`) using `TKPROF` (`sys=no sort=prsela,exeela,fchela`), showing `Parse`, `Execute`, `Fetch`, `Elapsed` (`0.02s` vs `0.00s`), `Query` (`25` consistent buffer gets), `Disk` (`0`), `Rows` (`120`), and `WINDOW NOSORT` execution on `PLAYERS`.
+
+---
+
+## Screenshots & Verification Evidence
+
+The screenshots below document Phase VI execution on `D_28874_ABDELGAFAR_CHESS_DB`:
+
+### 1. TKPROF Command Execution
+Running `TKPROF` on `orcl_ora_29596.trc` and `orcl_ora_29596_TX2.trc` to generate `tx1_tkprof.txt` and `tx2_tkprof.txt`:
+
+<img width="1887" height="452" alt="phase6_tkprof_comparison" src="https://github.com/user-attachments/assets/88bf9422-a796-4ec2-911c-774a236da568" />
+
+
+### 2. TKPROF Execution Statistics (`TX1` vs `TX2`)
+Side-by-side comparison of `tx1_tkprof.txt` (left) and `tx2_tkprof.txt` (right) in VS Code showing `Parse`, `Execute`, `Fetch`, `Elapsed`, `Disk`, `Query`, and `Rows`:
+
+<img width="1917" height="985" alt="phase6_tkprof_output" src="https://github.com/user-attachments/assets/34867613-9dcc-4728-823f-d40d8b1741d7" />
+
+
+### 3. Audit Log (`ALLOWED` DML & Summary Counts)
+Verification of permitted `UPDATE` execution (`ALLOWED`) and aggregated counts (`TOTAL_ATTEMPTS = 1`) from `AUDIT_LOG`:
+
+<img width="1620" height="841" alt="phase6_audit_and_tests" src="https://github.com/user-attachments/assets/ada6ab28-f7ff-4e9e-9e16-86c812d687ac" />
+
+
+### 4. Audit Log (`DENIED` & `ALLOWED` DML Records)
+Verification of `DENIED` (`DELETE`, `UPDATE`, `INSERT`) and `ALLOWED` (`UPDATE`) entries on `PLAYERS` in `D_28874_ABDELGAFAR_CHESS_DB`:
+
+<img width="1617" height="842" alt="phase6_denied_and_sqli" src="https://github.com/user-attachments/assets/ebcb6142-a58d-4fc5-a6b9-6722f0d26f4d" />
+
+
+### 5. Restricted DML Attempt on `PLAYERS`
+Execution test of an unauthorized `INSERT` statement targeting `abdelgafar_admin.players`:
+
+<img width="1615" height="846" alt="phase6_access_control" src="https://github.com/user-attachments/assets/ca711860-ad46-48af-b8b3-1b2af11ee5b0" />
 
 
 ## Repository Structure
