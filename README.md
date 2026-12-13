@@ -241,6 +241,17 @@ Execution test of an unauthorized `INSERT` statement targeting `abdelgafar_admin
 
 <img width="1615" height="846" alt="phase6_access_control" src="https://github.com/user-attachments/assets/ca711860-ad46-48af-b8b3-1b2af11ee5b0" />
 
+---
+
+## Phase VII — Data Pipeline & Live Streamlit Innovation
+
+### 1. End-to-End Data Pipeline Architecture
+<img width="5130" height="3090" alt="Code_Generated_Image" src="https://github.com/user-attachments/assets/2b94bd19-d038-460e-b429-819f6f2a0235" />
+
+
+### 2. Live Streamlit Application Demo
+<img width="1886" height="897" alt="streamlit_live_demo" src="https://github.com/user-attachments/assets/25ebe2f2-ee94-4f23-bf30-e714f52d565a" />
+
 
 ## Repository Structure
 
