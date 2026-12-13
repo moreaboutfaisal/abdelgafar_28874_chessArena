@@ -251,6 +251,10 @@ Execution test of an unauthorized `INSERT` statement targeting `abdelgafar_admin
 
 ### 2. Live Streamlit Application Demo
 <img width="1886" height="897" alt="streamlit_live_demo" src="https://github.com/user-attachments/assets/25ebe2f2-ee94-4f23-bf30-e714f52d565a" />
+---
+<img width="1536" height="902" alt="streamlit live demo" src="https://github.com/user-attachments/assets/5305b760-0d19-4abb-8af5-cca97efc65df" />
+---
+<img width="1416" height="771" alt="streamlit live deom3" src="https://github.com/user-attachments/assets/4879f8b8-2910-4ba1-9048-a5a61349d0e8" />
 
 
 ## Repository Structure
